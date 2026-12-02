@@ -55,7 +55,7 @@ The game needs **your own** copy of Diablo (and, for Hellfire, the expansion). N
 
 1. Put `DIABDAT.MPQ` (and `hellfire.mpq`, `hfmonk.mpq`, `hfmusic.mpq`, `hfvoice.mpq`) into
    `~/Library/Application Support/diasurgical/devilution/`.
-   For the GOG installer, `scripts/install-gog-data.sh /path/to/setup_diablo_*.exe` unpacks it with `innoextract`, without running it.
+   `scripts/install-game-files.sh` does it for you: `folder <path>` copies the MPQs found under a folder, `gog /path/to/setup_diablo_*.exe` unpacks the GOG installer with `innoextract` without running it, `demo` downloads the free shareware `spawn.mpq`, `russian` downloads `ru.mpq`. The disk image's *Add Game Files* helper runs the same script.
 2. Optional, Russian voices: put DevilutionX's official [`ru.mpq`](https://github.com/diasurgical/devilutionx-assets/releases) into the same folder and set `[Language] Code=ru` in `diablo.ini`.
 
 **Do not use `--data-dir` on macOS.** It replaces the base path, so the Hellfire mod bundled inside the app (`Contents/Resources/mods/hf`) is no longer found.
@@ -116,6 +116,15 @@ Known upstream issues at `452eeccc` on macOS:
 - Tests that need game assets (UI tests, for example) require the shareware `spawn.mpq` in the build folder. Download it as upstream CI does, and never commit it:
   `curl -fLO --output-dir build-tests https://github.com/diasurgical/devilutionx-assets/releases/download/v2/spawn.mpq`
 - `ctest -R <target name>` matches nothing, because tests are registered by their GoogleTest names (`Suite.Test`).
+
+## Disk image
+
+```bash
+scripts/build.sh Release -DCMAKE_OSX_ARCHITECTURES=x86_64
+scripts/make-dmg.sh      # -> ../download/Diablo-4K-v1.0-macOS-Intel.dmg
+```
+
+`scripts/make-dmg.sh` puts the app, an `Applications` link, the *Add Game Files* helper (`scripts/game-files-helper.applescript` around `scripts/install-game-files.sh`), the read-me and a `Лицензии` folder (`LICENSE.md`, `MODIFICATIONS.md`, `NOTICE.md` and `THIRD-PARTY-LICENSES.txt`, collected by `scripts/third-party-licenses.py` from the downloaded library sources) into the image. It lays out the Finder window with [dmgbuild](https://github.com/dmgbuild/dmgbuild), which it installs into `build/dmg/venv` on the first run, and the background `../assets/dmg-background.png`. The image holds no game data.
 
 ## Updating the engine source
 

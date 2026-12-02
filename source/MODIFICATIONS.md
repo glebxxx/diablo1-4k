@@ -15,6 +15,10 @@ Every user-visible change made in this fork is listed below.
 
 ## Changes
 
+### Packaging (outside the engine)
+
+- The release disk image adds an *Add Game Files* helper (`scripts/game-files-helper.applescript`, `scripts/install-game-files.sh`). It copies the player's own game files from a folder or unpacks a GOG installer with `innoextract`, and can download the free shareware `spawn.mpq` and the Russian `ru.mpq` from DevilutionX's [devilutionx-assets](https://github.com/diasurgical/devilutionx-assets/releases) releases. No game files are shipped.
+
 ### Removed from the upstream tree
 
 - **Files for platforms other than macOS** (`scripts/prune-list.txt`): the Android and UWP projects, packaging for consoles, handhelds, Linux distributions and Windows installers, CMake toolchain files for other platforms, upstream CI and dev-container configs, Windows-only third-party glue (`3rdParty/tolk`, `3rdParty/find_steam_game`), and docs and tools for other operating systems or hosted services.

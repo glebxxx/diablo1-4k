@@ -8,24 +8,23 @@
 
 ## ⬇️ Скачать
 
-**[Diablo-4K-v1.0-macOS-Intel.dmg](https://github.com/glebxxx/diablo1-4k/raw/main/download/Diablo-4K-v1.0-macOS-Intel.dmg)** — около 10 МБ.
+**[Diablo-4K-v1.0-macOS-Intel.dmg](https://github.com/glebxxx/diablo1-4k/raw/main/download/Diablo-4K-v1.0-macOS-Intel.dmg)** — один файл, около 10 МБ.
 
 Для Mac на Intel, macOS 13.3 и новее. На Apple Silicon запускается через Rosetta 2. Файл лежит в папке [`download/`](download/) и в [релизах](https://github.com/glebxxx/diablo1-4k/releases/latest).
 
 ## Установка
 
 1. Откройте `.dmg` и перетащите **Diablo 4K** в «Программы».
-2. Первый запуск: приложение не подписано Apple, поэтому нажмите на него правой кнопкой → «Открыть». Если macOS не пускает, откройте «Системные настройки → Конфиденциальность и безопасность → Всё равно открыть» или выполните в Терминале:
-   ```bash
-   xattr -dr com.apple.quarantine "/Applications/Diablo 4K.app"
-   ```
-3. Положите файлы игры из **вашей** копии Diablo (например, с [GOG](https://www.gog.com/game/diablo)) в папку `~/Library/Application Support/diasurgical/devilution/`:
-   - `DIABDAT.MPQ` — сама Diablo;
-   - `hellfire.mpq`, `hfmonk.mpq`, `hfmusic.mpq`, `hfvoice.mpq` — Hellfire;
-   - [`ru.mpq`](https://github.com/diasurgical/devilutionx-assets/releases) — русская озвучка, по желанию.
+2. В том же окне откройте **«Добавить файлы игры»** и выберите, откуда их взять:
+   - папка с **вашей** Diablo: GOG, диск, другой компьютер;
+   - установщик [GOG](https://www.gog.com/game/diablo) для Windows (`setup_diablo_….exe`) — помощник распакует его сам, нужен `brew install innoextract`;
+   - **бесплатная демо-версия** (shareware) — помощник скачает её с GitHub DevilutionX. В ней два первых уровня подземелья и только Воин.
 
-   Установщик GOG распаковывается прямо на Mac, без Windows: `brew install innoextract`, затем `source/scripts/install-gog-data.sh "<путь к setup_diablo_*.exe>"`.
+   Там же можно скачать русскую озвучку. В конце нажмите «Запустить Diablo 4K».
+3. Приложения не подписаны Apple. Если macOS не даёт открыть помощника, нажмите на него правой кнопкой → «Открыть», а на macOS 15 и новее — «Системные настройки → Конфиденциальность и безопасность → Всё равно открыть».
 4. Русский язык включается в игре: «Настройки → Язык».
+
+Полной игры в образе нет: Diablo и Hellfire — платные игры Blizzard, их продаёт, например, GOG. Файлы можно положить и вручную в `~/Library/Application Support/diasurgical/devilution/`: `DIABDAT.MPQ` — Diablo; `hellfire.mpq`, `hfmonk.mpq`, `hfmusic.mpq`, `hfvoice.mpq` — Hellfire; [`ru.mpq`](https://github.com/diasurgical/devilutionx-assets/releases) — русская озвучка. Из Терминала то же самое делает `source/scripts/install-game-files.sh`.
 
 ## Что умеет
 
@@ -43,7 +42,7 @@
 | Папка | Что внутри |
 |---|---|
 | [`download/`](download/) | готовое приложение: `.dmg` |
-| [`assets/`](assets/) | баннер и иконка |
+| [`assets/`](assets/) | баннер, иконки, фон окна DMG |
 | [`source/`](source/) | исходный код, патчи и скрипты сборки |
 
 ## Сборка из исходников
@@ -76,7 +75,7 @@ scripts/build.sh    # -> source/build/Diablo 4K.app
 **Classic Diablo (1996) + Hellfire as a native macOS app, in Full HD / 4K / 5K.** A fork of the open-source [DevilutionX](https://github.com/diasurgical/DevilutionX) engine.
 
 - **Download:** [Diablo-4K-v1.0-macOS-Intel.dmg](https://github.com/glebxxx/diablo1-4k/raw/main/download/Diablo-4K-v1.0-macOS-Intel.dmg). Intel Macs, macOS 13.3+; Apple Silicon runs it through Rosetta 2.
-- **Install:** drag **Diablo 4K** to Applications. The app is not notarized: on first launch right-click → Open, or on macOS 15 and later use System Settings → Privacy & Security → Open Anyway (or the `xattr` command above). Copy `DIABDAT.MPQ` (and the Hellfire MPQs) from **your own** copy of the game into `~/Library/Application Support/diasurgical/devilution/`.
+- **Install:** drag **Diablo 4K** to Applications, then open **Add Game Files** in the same window. It installs the game files from your own copy (a game folder or the GOG installer) or downloads the free shareware demo from DevilutionX, plus the Russian voice-over if you want it. The apps are not notarized: if macOS refuses to open the helper, right-click → Open, or on macOS 15 and later use System Settings → Privacy & Security → Open Anyway. The full game is not included.
 - **Added to DevilutionX:** Full HD by default, a correct Retina/5K resolution list, running in dungeons (**J**), world zoom (**+** / **−**, Ctrl/Cmd + wheel), Scale2x/MMPX pixel-art filters.
 - **Build from source:** `cd source && scripts/build.sh`, see [source/BUILDING.md](source/BUILDING.md).
 - **License:** Sustainable Use License v1.0, free and non-commercial use only. Not affiliated with Blizzard Entertainment. No game files are included.
