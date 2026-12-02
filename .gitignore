@@ -1,0 +1,17 @@
+# Build output
+/source/build/
+/source/build-*/
+
+# Game data must never be committed
+*.mpq
+*.MPQ
+/source/work/
+/gamedata/
+*.hsv
+*.sv
+!/source/devilutionx/test/fixtures/**/*.sv
+
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/
