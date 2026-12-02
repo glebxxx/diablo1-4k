@@ -120,7 +120,6 @@ arrange_by = None
 label_pos = 'bottom'
 text_size = 12
 icon_size = 88
-hide_extensions = ['Diablo 4K.app', 'Add Game Files.app', 'ПРОЧТИ — READ ME.txt']
 icon_locations = {
     'Diablo 4K.app': (230, 195),
     'Applications': (550, 195),
@@ -133,5 +132,13 @@ mkdir -p "$(dirname "$OUT")"
 rm -f "$OUT"
 "$WORK/venv/bin/dmgbuild" -s "$WORK/settings.py" "Diablo 4K" "$OUT"
 hdiutil verify "$OUT" >/dev/null
+# Both apps must pass a strict signature check inside the image (no Finder info or other detritus).
+CHECK="$WORK/check"
+mkdir -p "$CHECK"
+hdiutil attach -nobrowse -readonly -mountpoint "$CHECK" "$OUT" >/dev/null
+status=0
+codesign --verify --deep --strict "$CHECK/Diablo 4K.app" && codesign --verify --deep --strict "$CHECK/Add Game Files.app" || status=$?
+hdiutil detach "$CHECK" >/dev/null
+[ "$status" = 0 ] || { echo "signature check failed inside $OUT" >&2; exit 1; }
 echo "Built: $OUT ($(stat -f %z "$OUT") bytes)"
 shasum -a 256 "$OUT"

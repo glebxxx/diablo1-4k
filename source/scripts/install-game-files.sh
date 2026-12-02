@@ -30,11 +30,12 @@ usage() {
 size_of() { stat -f %z "$1"; }
 
 # Copy every known game file found under $1 into DEST, keeping the names the game expects.
+# "|| true": find fails on unreadable folders such as a USB drive's .Trashes, which must not stop the search.
 install_from() {
 	local src="$1" name f count=0
 	mkdir -p "$DEST"
 	for name in "${NAMES[@]}"; do
-		f="$(find "$src" -maxdepth 6 -type f -iname "$name" -size +100k 2>/dev/null | head -n 1)"
+		f="$(find "$src" -maxdepth 6 -type f -iname "$name" -size +100k 2>/dev/null | head -n 1 || true)"
 		[ -n "$f" ] || continue
 		count=$((count + 1))
 		if [ -f "$DEST/$name" ] && [ "$(size_of "$f")" = "$(size_of "$DEST/$name")" ]; then
@@ -46,7 +47,7 @@ install_from() {
 		fi
 	done
 	[ "$count" -gt 0 ] && return 0
-	f="$(find "$src" -maxdepth 3 -type f -iname 'setup_diablo*.exe' 2>/dev/null | head -n 1)"
+	f="$(find "$src" -maxdepth 3 -type f -iname 'setup_diablo*.exe' 2>/dev/null | head -n 1 || true)"
 	if [ -n "$f" ]; then
 		echo "$f" >&2
 		exit 5
